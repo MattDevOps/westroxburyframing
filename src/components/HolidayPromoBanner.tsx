@@ -79,16 +79,21 @@ export default function HolidayPromoBanner() {
             >
               Book a Design Consultation
             </Link>
-            <a
-              href="tel:16173273890"
+            <Link
+              href="/gift-cards"
               className="px-8 py-3.5 border border-[#D4AF6A] text-[#D4AF6A] font-semibold tracking-wide uppercase text-sm rounded-sm hover:bg-[#D4AF6A] hover:text-[#4A0D17] transition-colors"
             >
-              Call 617-327-3890
-            </a>
+              Give a Gift Card
+            </Link>
           </div>
 
           <p className="text-[#F5EBD6]/55 text-sm mt-6">
-            Need it before the holidays? Ask about timing when you visit — walk-ins welcome.
+            Can&rsquo;t bring the piece in before the holidays? A gift card never expires.{" "}
+            <Link href="/holiday-gifts" className="text-[#D4AF6A] underline underline-offset-2 hover:text-[#E3C489]">
+              See holiday gift ideas
+            </Link>
+            {" · "}
+            <a href="tel:16173273890" className="text-[#D4AF6A] hover:text-[#E3C489]">617-327-3890</a>
           </p>
           <p className="text-[#F5EBD6]/40 text-xs mt-3 max-w-xl mx-auto lg:mx-0">{p.terms}</p>
         </motion.div>
