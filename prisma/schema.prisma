@@ -968,3 +968,43 @@ model PromoCode {
   @@unique([customerId, campaign])
   @@index([campaign, createdAt])
 }
+
+/// Lightweight site events we count ourselves (phone taps, directions clicks),
+/// independent of Google. fromAds = visitor landed with a gclid/gbraid/wbraid.
+model SiteEvent {
+  id        String   @id @default(uuid())
+  type      String // "phone_click" | "directions_click"
+  path      String?
+  fromAds   Boolean  @default(false)
+  source    String? // utm_source or referrer host
+  createdAt DateTime @default(now())
+
+  @@index([type, createdAt])
+}
+
+/// Numbers entered once a week (Google Ads results + shop register totals).
+model WeeklyMetric {
+  id            String   @id @default(uuid())
+  weekStart     DateTime @unique // Monday 00:00 ET, stored as UTC date
+  adSpend       Int? // cents
+  adClicks      Int?
+  adImpressions Int?
+  adCalls       Int? // "Phone call leads" in Google Ads
+  shopSales     Int? // cents, from Square / register
+  shopOrders    Int? // framing orders written that week
+  notes         String?
+  updatedAt     DateTime @updatedAt
+  updatedBy     String?
+}
+
+/// Dated log of marketing changes, shown as markers on the results page.
+model MarketingChange {
+  id        String   @id @default(uuid())
+  date      DateTime
+  title     String
+  details   String?
+  createdBy String?
+  createdAt DateTime @default(now())
+
+  @@index([date])
+}

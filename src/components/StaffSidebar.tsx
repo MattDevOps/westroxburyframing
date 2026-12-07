@@ -31,6 +31,7 @@ export const SIDEBAR_GROUPS: Array<{
   {
     label: "Marketing",
     links: [
+      { href: "/staff/marketing/results", label: "Results" },
       { href: "/staff/marketing/email-blast", label: "Email Blast" },
       { href: "/staff/marketing/popup-signups", label: "Popup Signups" },
       { href: "/staff/marketing/gbp-posts", label: "GBP Posts" },
