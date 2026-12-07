@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, Gift, Copy, Check } from "lucide-react";
 import Link from "next/link";
 
-const PROMO_CODE = "WELCOME10";
 const DISMISSED_KEY = "wrx_popup_dismissed";
 
 export default function WelcomePopup() {
@@ -16,6 +15,8 @@ export default function WelcomePopup() {
   const [honeypot, setHoneypot] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [code, setCode] = useState("");
+  const [alreadyUsed, setAlreadyUsed] = useState(false);
 
   useEffect(() => {
     // Don't show if already dismissed, on staff pages, or on invoice payment
@@ -38,7 +39,7 @@ export default function WelcomePopup() {
   }
 
   function handleCopy() {
-    navigator.clipboard.writeText(PROMO_CODE).then(() => {
+    navigator.clipboard.writeText(code).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     });
@@ -60,8 +61,10 @@ export default function WelcomePopup() {
         setError(json.error || "Something went wrong. Please try again.");
         return;
       }
-      // Email captured — reveal the code and never re-show the popup.
+      // Email captured — reveal the personal code and never re-show the popup.
       localStorage.setItem(DISMISSED_KEY, "1");
+      setCode(json.code || "");
+      setAlreadyUsed(!!json.redeemed);
       setStep("code");
     } catch {
       setError("Something went wrong. Please try again.");
@@ -166,16 +169,18 @@ export default function WelcomePopup() {
                 ) : (
                   <>
                     <p className="text-muted-foreground text-sm mb-6">
-                      Here&apos;s your code! Use it at checkout online or
-                      mention it in-store for 10% off your first order.
+                      {alreadyUsed
+                        ? "This email's welcome code has already been used. Thanks for being a customer!"
+                        : "Here's your personal code! Show it in the shop for 10% off your first order. It can be used once."}
                     </p>
 
                     {/* Promo Code */}
+                    {!alreadyUsed && (
                     <div className="bg-background border border-border rounded-sm p-4 mb-6">
                       <p className="text-xs text-muted-foreground mb-1">Your promo code</p>
                       <div className="flex items-center justify-center gap-3">
                         <span className="text-2xl font-bold text-gold tracking-widest">
-                          {PROMO_CODE}
+                          {code}
                         </span>
                         <button
                           onClick={handleCopy}
@@ -186,6 +191,7 @@ export default function WelcomePopup() {
                         </button>
                       </div>
                     </div>
+                    )}
 
                     <div className="flex flex-col sm:flex-row gap-3">
                       <Link

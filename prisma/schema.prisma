@@ -76,6 +76,7 @@ model User {
   receivedMessages       StaffMessage[]    @relation("ReceivedMessages")
   leadsAssigned          Lead[]            @relation("LeadAssignedTo")
   leadEmailsSent         LeadEmail[]       @relation("LeadEmailSentBy")
+  promoCodesRedeemed     PromoCode[]       @relation("PromoCodeRedeemedBy")
 }
 
 model Customer {
@@ -121,6 +122,7 @@ model Customer {
   products           Product[]
   convertedFromLeads Lead[]                  @relation("LeadConvertedCustomer")
   recallSends        RecallCampaignSend[]
+  promoCodes         PromoCode[]
 
   @@index([phone])
   @@index([email])
@@ -945,4 +947,24 @@ model RecallCampaignSend {
   @@index([status])
   @@index([campaignId, status])
   @@index([customerId])
+}
+
+// ─── Personal promo codes (welcome popup) ─────────────────────────
+// One code per customer per campaign, redeemable once. Applied to prod with
+// prisma/sql/2026-12-07_promo_codes.sql (prod has no _prisma_migrations).
+model PromoCode {
+  id               String    @id @default(uuid())
+  code             String    @unique
+  campaign         String // e.g. "welcome10"
+  percentOff       Int
+  customerId       String
+  customer         Customer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  createdAt        DateTime  @default(now())
+  redeemedAt       DateTime?
+  redeemedByUserId String?
+  redeemedBy       User?     @relation("PromoCodeRedeemedBy", fields: [redeemedByUserId], references: [id], onDelete: SetNull)
+  redeemedNote     String? // e.g. order number
+
+  @@unique([customerId, campaign])
+  @@index([campaign, createdAt])
 }

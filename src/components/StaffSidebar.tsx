@@ -32,6 +32,7 @@ export const SIDEBAR_GROUPS: Array<{
     label: "Marketing",
     links: [
       { href: "/staff/marketing/email-blast", label: "Email Blast" },
+      { href: "/staff/marketing/popup-signups", label: "Popup Signups" },
       { href: "/staff/marketing/gbp-posts", label: "GBP Posts" },
       { href: "/staff/marketing/utm-links", label: "UTM Links" },
       { href: "/staff/marketing/drafts", label: "Email Drafts" },

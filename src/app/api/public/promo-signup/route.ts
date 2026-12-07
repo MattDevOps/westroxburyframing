@@ -3,10 +3,12 @@ import { prisma } from "@/lib/db";
 import { normalizeEmail } from "@/lib/ids";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
 import { validateEmail } from "@/lib/apiErrorHandler";
+import { getOrCreateWelcomeCode, randomCode, WELCOME_CAMPAIGN } from "@/lib/promoCodes";
 
 /**
- * Captures an email address from the welcome popup in exchange for the
- * WELCOME10 promo code. Creates (or updates) a Customer with marketing
+ * Captures an email address from the welcome popup in exchange for a
+ * personal, single-use 10% code (one per email; asking again returns the same
+ * code). Creates (or updates) a Customer with marketing
  * opt-in and tags them "Welcome Popup" so staff can see where the address
  * came from and target the segment from the Email Blast page.
  */
@@ -32,7 +34,7 @@ export async function POST(req: Request) {
   if (honeypot) {
     console.warn("Promo signup spam blocked: honeypot filled");
     // Pretend success so bots don't learn from the response.
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, code: randomCode(WELCOME_CAMPAIGN.prefix), redeemed: false });
   }
 
   const email = normalizeEmail(body.email);
@@ -77,7 +79,9 @@ export async function POST(req: Request) {
       create: { customerId: customer.id, tagId: tag.id },
     });
 
-    return NextResponse.json({ ok: true });
+    const promo = await getOrCreateWelcomeCode(customer.id);
+
+    return NextResponse.json({ ok: true, code: promo.code, redeemed: !!promo.redeemedAt });
   } catch (err) {
     console.error("Promo signup failed:", err);
     return NextResponse.json(
