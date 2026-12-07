@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { buildHolidayPromoEmail, HOLIDAY_EMAIL_SUBJECT } from "@/lib/holidayPromoEmail";
 
 type CustomerTag = {
   id: string;
@@ -38,6 +39,9 @@ export default function EmailBlastPage() {
     errors: string[];
   } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [testEmail, setTestEmail] = useState("");
+  const [testStatus, setTestStatus] = useState<string | null>(null);
+  const isDesigned = selectedTemplate === "holiday-2026";
 
   useEffect(() => {
     loadTags();
@@ -128,7 +132,10 @@ export default function EmailBlastPage() {
   }
 
   function applyTemplate(template: string, discount: number) {
-    if (template === "holiday") {
+    if (template === "holiday-2026") {
+      setSubject(HOLIDAY_EMAIL_SUBJECT);
+      setMessage("");
+    } else if (template === "holiday") {
       setSubject(`Holiday Special — ${discount}% Off Custom Framing!`);
       setMessage(`Hi {{name}},
 
@@ -191,10 +198,11 @@ Cannot be combined with other offers. We look forward to framing your World Cup 
   }
 
   async function handleSend() {
-    if (!subject.trim() || !message.trim()) {
+    if (!subject.trim() || (!message.trim() && !isDesigned)) {
       setError("Subject and message are required");
       return;
     }
+    if (!confirm("Send this email to every matching customer now? This can't be undone.")) return;
 
     // Note: We allow sending to all customers if no tag or specific customers are selected
     // The API will handle filtering by opt-in status
@@ -214,6 +222,7 @@ Cannot be combined with other offers. We look forward to framing your World Cup 
           customerIds: selectedCustomerIds.length > 0 ? selectedCustomerIds : null,
           includeUnsubscribed,
           discountPercent: selectedTemplate ? discountPercent : null,
+          template: isDesigned ? selectedTemplate : null,
         }),
       });
 
@@ -243,6 +252,32 @@ Cannot be combined with other offers. We look forward to framing your World Cup 
       setError(e.message || "Failed to send email blast");
     } finally {
       setSending(false);
+    }
+  }
+
+  async function sendTest() {
+    if (!testEmail.trim()) return;
+    setTestStatus("Sending test…");
+    try {
+      const res = await fetch("/staff/api/email-blast", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          subject: subject.trim(),
+          message: message.trim(),
+          discountPercent: selectedTemplate ? discountPercent : null,
+          template: isDesigned ? selectedTemplate : null,
+          testEmail: testEmail.trim(),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      setTestStatus(
+        res.ok && data.sent === 1
+          ? `Test sent to ${testEmail.trim()} — check your inbox.`
+          : `Test failed: ${data.error || (data.errors || []).join("; ") || res.status}`
+      );
+    } catch (e: any) {
+      setTestStatus(`Test failed: ${e.message}`);
     }
   }
 
@@ -309,19 +344,21 @@ Cannot be combined with other offers. We look forward to framing your World Cup 
                 onChange={(e) => {
                   const template = e.target.value;
                   setSelectedTemplate(template);
-                  const defaultDiscount = template === "worldcup" ? 25 : discountPercent;
+                  const defaultDiscount =
+                    template === "worldcup" ? 25 : template === "holiday-2026" ? 15 : discountPercent;
                   setDiscountPercent(defaultDiscount);
                   applyTemplate(template, defaultDiscount);
                 }}
                 className="w-full rounded-xl border border-neutral-300 bg-white px-4 py-2 text-sm"
               >
                 <option value="">No template (custom message)</option>
+                <option value="holiday-2026">★ Holiday 2026 — 15% Off Custom Framing (designed email)</option>
                 <option value="holiday">Holiday Special</option>
                 <option value="blackfriday">Black Friday Sale</option>
                 <option value="worldcup">World Cup 2026 Special</option>
               </select>
             </div>
-            {selectedTemplate && (
+            {selectedTemplate && !isDesigned && (
               <div>
                 <label className="block text-xs text-neutral-600 mb-1">
                   Discount Percentage (15-30%):
@@ -517,6 +554,29 @@ Cannot be combined with other offers. We look forward to framing your World Cup 
         </div>
 
         {/* Message */}
+        {isDesigned ? (
+          <div>
+            <label className="block text-sm font-medium text-neutral-700 mb-2">
+              Preview (each customer sees their own first name)
+            </label>
+            <iframe
+              title="Email preview"
+              srcDoc={
+                buildHolidayPromoEmail({
+                  firstName: "Jake",
+                  unsubscribeUrl: "#",
+                  // Load the seal from the site being viewed, so the preview works
+                  // on localhost and preview deploys before the image is live.
+                  baseUrl: typeof window !== "undefined" ? window.location.origin : undefined,
+                }).html
+              }
+              className="w-full h-[900px] rounded-xl border border-neutral-200 bg-white"
+            />
+            <div className="text-xs text-neutral-500 mt-1">
+              The 15% / Jan 6 dates and terms come from src/lib/promotions.ts. The seal image loads from the live site.
+            </div>
+          </div>
+        ) : (
         <div>
           <label className="block text-sm font-medium text-neutral-700 mb-2">
             Message
@@ -532,12 +592,36 @@ Cannot be combined with other offers. We look forward to framing your World Cup 
             Tip: Use {"{{name}}"} to personalize the message with each customer's name
           </div>
         </div>
+        )}
+
+        {/* Test send */}
+        <div className="rounded-lg bg-neutral-50 border border-neutral-200 p-3">
+          <label className="block text-xs font-medium text-neutral-700 mb-1">Send a test to yourself first</label>
+          <div className="flex gap-2">
+            <input
+              type="email"
+              value={testEmail}
+              onChange={(e) => setTestEmail(e.target.value)}
+              placeholder="you@westroxburyframing.com"
+              className="flex-1 rounded-xl border border-neutral-300 bg-white px-4 py-2 text-sm"
+            />
+            <button
+              type="button"
+              onClick={sendTest}
+              disabled={!testEmail.trim() || !subject.trim() || (!message.trim() && !isDesigned)}
+              className="rounded-xl border border-neutral-300 bg-white px-4 py-2 text-sm font-medium hover:bg-neutral-50 disabled:opacity-50 whitespace-nowrap"
+            >
+              Send Test
+            </button>
+          </div>
+          {testStatus && <div className="text-xs text-neutral-700 mt-2">{testStatus}</div>}
+        </div>
 
         {/* Send Button */}
         <div>
           <button
             onClick={handleSend}
-            disabled={sending || !subject.trim() || !message.trim()}
+            disabled={sending || !subject.trim() || (!message.trim() && !isDesigned)}
             className="rounded-xl bg-black text-white px-6 py-3 text-sm font-medium hover:bg-neutral-800 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {sending ? "Sending..." : "Send Email Blast"}

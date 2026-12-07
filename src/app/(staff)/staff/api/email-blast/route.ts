@@ -1,59 +1,107 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getStaffUserIdFromRequest } from "@/lib/staffRequest";
+import { buildHolidayPromoEmail, HOLIDAY_EMAIL_SUBJECT } from "@/lib/holidayPromoEmail";
+import { unsubscribeApiUrl, unsubscribePageUrl } from "@/lib/unsubscribe";
 
-const POSTMARK_API = "https://api.postmarkapp.com/email";
+// Large lists take a while even with batching; give the function room.
+export const maxDuration = 300;
 
-async function sendViaPostmark(params: {
+const POSTMARK_BATCH_API = "https://api.postmarkapp.com/email/batch";
+const POSTMARK_BATCH_LIMIT = 500;
+
+type OutboundMessage = {
   to: string;
   from: string;
   subject: string;
   text: string;
-  html?: string;
-}): Promise<{ ok: boolean; error?: string }> {
+  html: string;
+  unsubscribeApi?: string;
+};
+
+function explainPostmarkError(code: number | undefined, message: string): string {
+  if (code === 412) {
+    return "⚠️ Postmark Account Pending Approval: Your Postmark account is in pending approval status and can only send emails to addresses on the same domain (westroxburyframing.com). To send to external addresses, you need to:\n\n1. Log into your Postmark account at https://account.postmarkapp.com\n2. Complete account verification (verify your domain, add billing info if required)\n3. Wait for Postmark to approve your account (usually 24-48 hours)\n\nUntil approved, you can only send to @westroxburyframing.com addresses.";
+  }
+  return message;
+}
+
+/**
+ * Sends through Postmark's batch endpoint (up to 500 per request), so a full
+ * customer list goes out in a few requests instead of one per customer.
+ * Uses the broadcast message stream when POSTMARK_BROADCAST_STREAM is set —
+ * Postmark expects marketing mail to go through a broadcast stream.
+ */
+async function sendBatch(
+  messages: OutboundMessage[]
+): Promise<{ sent: number; failed: number; errors: string[] }> {
+  const out = { sent: 0, failed: 0, errors: [] as string[] };
   const apiKey =
     process.env.EMAIL_PROVIDER_API_KEY || process.env.POSTMARK_SERVER_API_TOKEN;
   if (!apiKey) {
     console.warn("EMAIL: No API key configured. Set EMAIL_PROVIDER_API_KEY or POSTMARK_SERVER_API_TOKEN.");
-    return { ok: false, error: "Email not configured" };
+    return { sent: 0, failed: messages.length, errors: ["Email not configured"] };
   }
+  const stream = process.env.POSTMARK_BROADCAST_STREAM;
 
-  const body: Record<string, string | undefined> = {
-    From: params.from,
-    To: params.to,
-    Subject: params.subject,
-    TextBody: params.text,
-  };
-  if (params.html) body.HtmlBody = params.html;
+  for (let i = 0; i < messages.length; i += POSTMARK_BATCH_LIMIT) {
+    const chunk = messages.slice(i, i + POSTMARK_BATCH_LIMIT);
+    const payload = chunk.map((m) => ({
+      From: m.from,
+      To: m.to,
+      Subject: m.subject,
+      TextBody: m.text,
+      HtmlBody: m.html,
+      ReplyTo: m.from,
+      ...(stream ? { MessageStream: stream } : {}),
+      ...(m.unsubscribeApi
+        ? {
+            Headers: [
+              { Name: "List-Unsubscribe", Value: `<${m.unsubscribeApi}>` },
+              { Name: "List-Unsubscribe-Post", Value: "List-Unsubscribe=One-Click" },
+            ],
+          }
+        : {}),
+    }));
 
-  const res = await fetch(POSTMARK_API, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Postmark-Server-Token": apiKey,
-    },
-    body: JSON.stringify(body),
-  });
-
-    if (!res.ok) {
-      const errText = await res.text();
-      let errorMessage = errText || `HTTP ${res.status}`;
-      
-      try {
-        const errJson = JSON.parse(errText);
-        if (errJson.ErrorCode === 412) {
-          errorMessage = "⚠️ Postmark Account Pending Approval: Your Postmark account is in pending approval status and can only send emails to addresses on the same domain (westroxburyframing.com). To send to external addresses, you need to:\n\n1. Log into your Postmark account at https://account.postmarkapp.com\n2. Complete account verification (verify your domain, add billing info if required)\n3. Wait for Postmark to approve your account (usually 24-48 hours)\n\nUntil approved, you can only send to @westroxburyframing.com addresses.";
-        } else if (errJson.Message) {
-          errorMessage = errJson.Message;
-        }
-      } catch {
-        // Not JSON, use raw text
+    try {
+      const res = await fetch(POSTMARK_BATCH_API, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          "X-Postmark-Server-Token": apiKey,
+        },
+        body: JSON.stringify(payload),
+      });
+      const raw = await res.text();
+      if (!res.ok) {
+        let msg = raw || `HTTP ${res.status}`;
+        try {
+          const j = JSON.parse(raw);
+          msg = explainPostmarkError(j.ErrorCode, j.Message || msg);
+        } catch {}
+        console.error("Postmark batch failed:", res.status, msg);
+        out.failed += chunk.length;
+        out.errors.push(msg);
+        continue;
       }
-      
-      console.error("Postmark send failed:", res.status, errorMessage);
-      return { ok: false, error: errorMessage };
+      const results: Array<{ ErrorCode: number; Message: string; To?: string }> = JSON.parse(raw);
+      results.forEach((r, idx) => {
+        if (r.ErrorCode === 0) {
+          out.sent++;
+        } else {
+          out.failed++;
+          out.errors.push(`${chunk[idx].to}: ${explainPostmarkError(r.ErrorCode, r.Message)}`);
+        }
+      });
+    } catch (err: any) {
+      console.error("Postmark batch transport error:", err);
+      out.failed += chunk.length;
+      out.errors.push(err?.message || "Network error sending batch");
     }
-  return { ok: true };
+  }
+  return out;
 }
 
 function getFrom(): string {
@@ -64,6 +112,7 @@ function emailLayout(opts: {
   heading: string;
   body: string;
   cta?: { label: string; url: string };
+  unsubscribeUrl?: string;
 }): string {
   const baseUrl = process.env.PUBLIC_BASE_URL || "https://www.westroxburyframing.com";
   const ctaHtml = opts.cta
@@ -109,6 +158,7 @@ function emailLayout(opts: {
         <strong style="color:#737373">West Roxbury Framing</strong><br>
         1741 Centre Street, West Roxbury, MA 02132<br>
         (617) 327-3890 &bull; <a href="${baseUrl}" style="color:#b8860b;text-decoration:none">westroxburyframing.com</a>
+        ${opts.unsubscribeUrl ? `<br><br><a href="${opts.unsubscribeUrl}" style="color:#a3a3a3;text-decoration:underline">Unsubscribe from promotional emails</a>` : ""}
       </td></tr>
     </table>
   </td></tr>
@@ -130,10 +180,47 @@ export async function POST(req: Request) {
   } catch (error) {
     return NextResponse.json({ error: "Invalid JSON in request body" }, { status: 400 });
   }
-  const { subject, message, tagId, customerIds, includeUnsubscribed, discountPercent } = body;
+  const { message, tagId, customerIds, includeUnsubscribed, discountPercent, template, testEmail } = body;
+  // Designed templates build their own body; subject can still be overridden.
+  const isHoliday = template === "holiday-2026";
+  const subject: string = (body.subject || (isHoliday ? HOLIDAY_EMAIL_SUBJECT : "")).trim();
 
-  if (!subject || !message) {
+  if (!subject || (!message && !isHoliday)) {
     return NextResponse.json({ error: "Subject and message are required" }, { status: 400 });
+  }
+
+  const baseUrl = process.env.PUBLIC_BASE_URL || "https://www.westroxburyframing.com";
+
+  function render(customer: { id: string; firstName: string | null; lastName: string | null }) {
+    const unsubPage = unsubscribePageUrl(baseUrl, customer.id);
+    if (isHoliday) {
+      const built = buildHolidayPromoEmail({
+        firstName: customer.firstName,
+        unsubscribeUrl: unsubPage,
+        baseUrl,
+      });
+      return { html: built.html, text: built.text };
+    }
+    const customerName = `${customer.firstName || ""} ${customer.lastName || ""}`.trim() || "Customer";
+    let personalizedMessage = String(message).replace(/\{\{name\}\}/g, customerName);
+    const discount = discountPercent ? discountPercent.toString() : "20";
+    personalizedMessage = personalizedMessage.replace(/\{\{discount\}\}/g, discount);
+    const html = emailLayout({
+      heading: subject,
+      body: `<p>${personalizedMessage.replace(/\n/g, "</p><p>")}</p>`,
+      cta: { label: "Visit Our Website", url: baseUrl },
+      unsubscribeUrl: unsubPage,
+    });
+    return { html, text: `${personalizedMessage}\n\nUnsubscribe: ${unsubPage}` };
+  }
+
+  // Test send: one copy to a staff address, nothing logged against customers.
+  if (typeof testEmail === "string" && testEmail.trim()) {
+    const { html, text } = render({ id: "test-preview", firstName: "Jake", lastName: null });
+    const r = await sendBatch([
+      { to: testEmail.trim(), from: getFrom(), subject: `[TEST] ${subject}`, text, html },
+    ]);
+    return NextResponse.json({ ok: r.failed === 0, total: 1, ...r });
   }
 
   // Build customer query
@@ -256,47 +343,21 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: errorMsg }, { status: 400 });
   }
 
-  const baseUrl = process.env.PUBLIC_BASE_URL || "https://www.westroxburyframing.com";
-  const results = {
-    sent: 0,
-    failed: 0,
-    errors: [] as string[],
-  };
-
-  // Send emails
-  for (const customer of customers) {
-    if (!customer.email) continue;
-
-    const customerName = `${customer.firstName || ""} ${customer.lastName || ""}`.trim() || "Customer";
-    let personalizedMessage = message.replace(/\{\{name\}\}/g, customerName);
-    
-    // Replace {{discount}} placeholder if present (for templates)
-    const discount = discountPercent ? discountPercent.toString() : "20";
-    personalizedMessage = personalizedMessage.replace(/\{\{discount\}\}/g, discount);
-
-    const html = emailLayout({
-      heading: subject,
-      body: `<p>${personalizedMessage.replace(/\n/g, "</p><p>")}</p>`,
-      cta: { label: "Visit Our Website", url: baseUrl },
+  const messages: OutboundMessage[] = customers
+    .filter((c) => !!c.email)
+    .map((c) => {
+      const { html, text } = render(c);
+      return {
+        to: c.email as string,
+        from: getFrom(),
+        subject,
+        text,
+        html,
+        unsubscribeApi: unsubscribeApiUrl(baseUrl, c.id),
+      };
     });
 
-    const text = personalizedMessage;
-
-    const result = await sendViaPostmark({
-      to: customer.email,
-      from: getFrom(),
-      subject,
-      text,
-      html,
-    });
-
-    if (result.ok) {
-      results.sent++;
-    } else {
-      results.failed++;
-      results.errors.push(`${customer.email}: ${result.error || "Failed"}`);
-    }
-  }
+  const results = await sendBatch(messages);
 
   // Log activity
   await prisma.activityLog.create({
@@ -307,6 +368,7 @@ export async function POST(req: Request) {
       actorUserId: userId,
       metadata: {
         subject,
+        template: template || null,
         totalRecipients: customers.length,
         sent: results.sent,
         failed: results.failed,
