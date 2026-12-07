@@ -80,7 +80,9 @@ export default function BookContent() {
           <div className="rounded-sm border border-border bg-card overflow-hidden p-3 md:p-4">
             <iframe
               title="Book a free consultation with West Roxbury Framing"
-              src="https://calendly.com/jake-westroxburyframing/30min"
+              // embed_domain/embed_type make Calendly post "event_scheduled" to
+              // this page, which records the Google Ads booking conversion.
+              src="https://calendly.com/jake-westroxburyframing/30min?embed_domain=www.westroxburyframing.com&embed_type=Inline"
               className="w-full h-[780px] border-0"
             />
           </div>
