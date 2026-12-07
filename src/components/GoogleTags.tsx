@@ -17,8 +17,23 @@ export default function GoogleTags({ gaId }: { gaId?: string }) {
       const a = (e.target as HTMLElement | null)?.closest?.("a[href^='tel:']");
       if (a) trackAdsConversion("phoneClick");
     }
+    // Calendly (inline embed on /book and the popup widget) posts this
+    // message to the page when a visitor actually books a time.
+    function onMessage(e: MessageEvent) {
+      if (
+        typeof e.origin === "string" &&
+        e.origin.endsWith("calendly.com") &&
+        e.data?.event === "calendly.event_scheduled"
+      ) {
+        trackAdsConversion("bookConsultation");
+      }
+    }
     document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
+    window.addEventListener("message", onMessage);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      window.removeEventListener("message", onMessage);
+    };
   }, [onStaff]);
 
   if (onStaff) return null;

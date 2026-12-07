@@ -47,7 +47,7 @@ export default function HeaderPublic({ showArtists = false }: { showArtists?: bo
             alt="West Roxbury Framing"
             width={180}
             height={72}
-            className="h-14 md:h-16 w-auto object-contain"
+            className="site-logo h-14 md:h-16 w-auto object-contain"
             priority
           />
           <span className="sr-only">West Roxbury Framing</span>

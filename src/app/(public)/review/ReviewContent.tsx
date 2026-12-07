@@ -15,7 +15,7 @@ export default function ReviewContent() {
           alt="West Roxbury Framing"
           width={200}
           height={80}
-          className="mx-auto h-16 w-auto"
+          className="site-logo mx-auto h-16 w-auto"
         />
 
         <div>

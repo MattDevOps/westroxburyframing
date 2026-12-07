@@ -374,3 +374,13 @@
     color: #dc2626 !important;
   }
 }
+/* The logo file is white-on-transparent (made for the dark themes). On the
+   light theme, render it near-black so it doesn't vanish into the header. */
+.site-logo {
+  filter: brightness(0) opacity(0.88);
+}
+[data-theme="warm-gold"] .site-logo,
+[data-theme="cool-blue"] .site-logo,
+[data-theme="forest-green"] .site-logo {
+  filter: none;
+}

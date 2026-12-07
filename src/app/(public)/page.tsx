@@ -76,7 +76,7 @@ export default function HomePage() {
               href="https://www.boston.gov/departments/small-business/legacy-business-program"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gold text-sm font-semibold tracking-[0.3em] uppercase hover:text-gold-light transition-colors underline decoration-gold/50 hover:decoration-gold underline-offset-2"
+              className="text-gold-dark text-sm font-bold tracking-[0.3em] uppercase hover:text-gold transition-colors underline decoration-gold-dark/50 hover:decoration-gold underline-offset-2"
             >
               We Earned the 2024 Boston Legacy Business Award
             </a>
@@ -110,7 +110,7 @@ export default function HomePage() {
             </Link>
             <a
               href="tel:16173273890"
-              className="px-8 py-3.5 border border-gold text-gold font-semibold tracking-wide uppercase text-sm rounded-sm hover:bg-gold hover:text-primary-foreground transition-colors"
+              className="px-8 py-3.5 bg-neutral-800/85 backdrop-blur-sm border border-neutral-800 text-white font-semibold tracking-wide uppercase text-sm rounded-sm shadow-md hover:bg-gold hover:border-gold hover:text-primary-foreground transition-colors"
             >
               Call Now
             </a>
@@ -118,7 +118,7 @@ export default function HomePage() {
               href="https://maps.google.com/?q=1741+Centre+St+West+Roxbury+MA+02132"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-3.5 border border-gold text-gold font-semibold tracking-wide uppercase text-sm rounded-sm hover:bg-gold hover:text-primary-foreground transition-colors"
+              className="px-8 py-3.5 bg-neutral-800/85 backdrop-blur-sm border border-neutral-800 text-white font-semibold tracking-wide uppercase text-sm rounded-sm shadow-md hover:bg-gold hover:border-gold hover:text-primary-foreground transition-colors"
             >
               Get Directions
             </a>
@@ -126,7 +126,7 @@ export default function HomePage() {
           <motion.p
             initial={false}
             animate={{ opacity: 1 }}
-            className="mt-6 text-foreground/50 text-sm"
+            className="mt-6 text-foreground/75 text-sm font-medium"
           >
             Walk-ins welcome · Free parking available
           </motion.p>
