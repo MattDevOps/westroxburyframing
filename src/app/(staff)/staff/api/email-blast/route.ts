@@ -53,6 +53,8 @@ async function sendBatch(
       TextBody: m.text,
       HtmlBody: m.html,
       ReplyTo: m.from,
+      // Rewritten tracking links look like phishing to spam filters.
+      TrackLinks: "None",
       ...(stream ? { MessageStream: stream } : {}),
       ...(m.unsubscribeApi
         ? {

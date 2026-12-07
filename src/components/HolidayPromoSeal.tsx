@@ -14,7 +14,7 @@ export default function HolidayPromoSeal({
 }) {
   const gold = "#D4AF6A";
   const goldDeep = "#A8823F";
-  const ink = "#0F2A20";
+  const ink = "#3E0A14";
 
   // Small dots around the outer ring
   const dots = Array.from({ length: 48 }, (_, i) => {
@@ -32,8 +32,8 @@ export default function HolidayPromoSeal({
     >
       <defs>
         <radialGradient id="hps-face" cx="50%" cy="40%" r="65%">
-          <stop offset="0%" stopColor="#1B4A38" />
-          <stop offset="100%" stopColor={ink} />
+          <stop offset="0%" stopColor="#8E1F33" />
+          <stop offset="100%" stopColor="#4F0D19" />
         </radialGradient>
         <linearGradient id="hps-gold" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#F1D9A0" />
@@ -76,13 +76,13 @@ export default function HolidayPromoSeal({
 
       {/* Holly sprig */}
       <g transform="translate(200 116) scale(1.3)">
-        <path d="M0 0 C -14 -10 -34 -8 -42 2 C -34 2 -30 10 -36 16 C -22 12 -12 10 0 0 Z" fill="#2F7D55" />
-        <path d="M0 0 C 14 -10 34 -8 42 2 C 34 2 30 10 36 16 C 22 12 12 10 0 0 Z" fill="#2F7D55" />
-        <path d="M0 0 C -20 -6 -32 -2 -42 2" stroke="#1E5A3C" strokeWidth="1.2" fill="none" />
-        <path d="M0 0 C 20 -6 32 -2 42 2" stroke="#1E5A3C" strokeWidth="1.2" fill="none" />
-        <circle cx="-6" cy="2" r="6" fill="#B3263A" />
-        <circle cx="6" cy="2" r="6" fill="#C8314A" />
-        <circle cx="0" cy="-7" r="6" fill="#A01F33" />
+        <path d="M0 0 C -14 -10 -34 -8 -42 2 C -34 2 -30 10 -36 16 C -22 12 -12 10 0 0 Z" fill="url(#hps-gold)" />
+        <path d="M0 0 C 14 -10 34 -8 42 2 C 34 2 30 10 36 16 C 22 12 12 10 0 0 Z" fill="url(#hps-gold)" />
+        <path d="M0 0 C -20 -6 -32 -2 -42 2" stroke={goldDeep} strokeWidth="1.2" fill="none" />
+        <path d="M0 0 C 20 -6 32 -2 42 2" stroke={goldDeep} strokeWidth="1.2" fill="none" />
+        <circle cx="-6" cy="2" r="6" fill="#C8243B" stroke="#F1D9A0" strokeWidth="1" />
+        <circle cx="6" cy="2" r="6" fill="#D8304A" stroke="#F1D9A0" strokeWidth="1" />
+        <circle cx="0" cy="-7" r="6" fill="#B01E35" stroke="#F1D9A0" strokeWidth="1" />
         <circle cx="-2" cy="-9" r="1.6" fill="#fff" fillOpacity="0.6" />
       </g>
 

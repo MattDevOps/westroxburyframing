@@ -16,7 +16,7 @@ export default function HolidayPromoBanner() {
   return (
     <section
       aria-labelledby="holiday-promo-heading"
-      className="relative overflow-hidden bg-[#0F2A20] py-20 md:py-24"
+      className="relative overflow-hidden bg-[#4A0D17] py-20 md:py-24"
     >
       {/* Soft light + fine gold pinstripe border, like a mat around a print */}
       <div
@@ -24,7 +24,7 @@ export default function HolidayPromoBanner() {
         className="absolute inset-0 opacity-60"
         style={{
           background:
-            "radial-gradient(ellipse at 20% 30%, rgba(212,175,106,0.18), transparent 55%), radial-gradient(ellipse at 85% 80%, rgba(179,38,58,0.18), transparent 50%)",
+            "radial-gradient(ellipse at 20% 30%, rgba(212,175,106,0.16), transparent 55%), radial-gradient(ellipse at 85% 80%, rgba(0,0,0,0.30), transparent 50%)",
         }}
       />
       <div aria-hidden className="absolute inset-4 md:inset-6 border border-[#D4AF6A]/30 pointer-events-none" />
@@ -75,13 +75,13 @@ export default function HolidayPromoBanner() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
             <Link
               href="/book"
-              className="px-8 py-3.5 bg-[#D4AF6A] text-[#0F2A20] font-semibold tracking-wide uppercase text-sm rounded-sm hover:bg-[#E3C489] transition-colors"
+              className="px-8 py-3.5 bg-[#D4AF6A] text-[#4A0D17] font-semibold tracking-wide uppercase text-sm rounded-sm hover:bg-[#E3C489] transition-colors"
             >
               Book a Design Consultation
             </Link>
             <a
               href="tel:16173273890"
-              className="px-8 py-3.5 border border-[#D4AF6A] text-[#D4AF6A] font-semibold tracking-wide uppercase text-sm rounded-sm hover:bg-[#D4AF6A] hover:text-[#0F2A20] transition-colors"
+              className="px-8 py-3.5 border border-[#D4AF6A] text-[#D4AF6A] font-semibold tracking-wide uppercase text-sm rounded-sm hover:bg-[#D4AF6A] hover:text-[#4A0D17] transition-colors"
             >
               Call 617-327-3890
             </a>

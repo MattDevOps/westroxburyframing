@@ -12,8 +12,8 @@ const SITE = "https://www.westroxburyframing.com";
 const UTM = "utm_source=customer-email&utm_medium=email&utm_campaign=holiday-2026";
 
 const C = {
-  green: "#0F2A20",
-  greenSoft: "#173A2D",
+  red: "#4A0D17",
+  redSoft: "#6B1426",
   gold: "#C9A35B",
   goldLight: "#E8D3A2",
   cream: "#FBF7EF",
@@ -83,13 +83,13 @@ export function buildHolidayPromoEmail(opts: {
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#FFFFFF;">
 
   <!-- Masthead -->
-  <tr><td align="center" style="background:${C.green};padding:26px 24px 22px;border-bottom:1px solid ${C.gold};">
+  <tr><td align="center" style="background:${C.red};padding:26px 24px 22px;border-bottom:1px solid ${C.gold};">
     <div style="font-family:${SERIF};font-size:24px;font-weight:bold;letter-spacing:1px;color:#FFFFFF;">West Roxbury <span style="color:${C.gold};">Framing</span></div>
     <div style="font-family:${SANS};font-size:10px;letter-spacing:3px;text-transform:uppercase;color:${C.goldLight};padding-top:6px;">Since 1981 &nbsp;&middot;&nbsp; Boston Legacy Business</div>
   </td></tr>
 
   <!-- Hero -->
-  <tr><td align="center" style="background:${C.greenSoft};padding:40px 24px 44px;">
+  <tr><td align="center" style="background:${C.redSoft};padding:40px 24px 44px;">
     <img src="${sealUrl}" width="220" height="220" alt="Holiday Savings — ${p.percentOff}% off custom framing" style="display:block;width:220px;height:220px;border:0;margin:0 auto 26px;">
     <div style="font-family:${SANS};font-size:11px;letter-spacing:4px;text-transform:uppercase;color:${C.gold};padding-bottom:12px;">Our Holiday Thank-You</div>
     <div style="font-family:${SERIF};font-size:38px;line-height:44px;font-weight:bold;color:#FFFFFF;">${p.percentOff}% Off All<br><span style="color:${C.gold};font-style:italic;">Custom Framing</span></div>
@@ -120,11 +120,11 @@ export function buildHolidayPromoEmail(opts: {
   <!-- CTA -->
   <tr><td align="center" style="padding:34px 44px 10px;">
     <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-      <td align="center" bgcolor="${C.green}" style="background:${C.green};border:1px solid ${C.gold};">
+      <td align="center" bgcolor="${C.red}" style="background:${C.red};border:1px solid ${C.gold};">
         <a href="${bookUrl}" style="display:inline-block;padding:16px 38px;font-family:${SANS};font-size:14px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#FFFFFF;text-decoration:none;">Book a Design Consultation</a>
       </td>
     </tr></table>
-    <div style="font-family:${SANS};font-size:14px;color:${C.body};padding-top:16px;">or call us at <a href="tel:16173273890" style="color:${C.green};font-weight:bold;text-decoration:none;">(617) 327-3890</a> &nbsp;&middot;&nbsp; walk-ins welcome</div>
+    <div style="font-family:${SANS};font-size:14px;color:${C.body};padding-top:16px;">or call us at <a href="tel:16173273890" style="color:${C.red};font-weight:bold;text-decoration:none;">(617) 327-3890</a> &nbsp;&middot;&nbsp; walk-ins welcome</div>
   </td></tr>
 
   <tr><td style="padding:10px 44px 0;font-family:${SANS};font-size:14px;line-height:22px;color:${C.body};" align="center">
@@ -138,7 +138,7 @@ export function buildHolidayPromoEmail(opts: {
         <td width="50%" valign="top" style="padding:22px 12px 0 0;font-family:${SANS};font-size:13px;line-height:21px;color:${C.body};">
           <div style="font-family:${SERIF};font-size:15px;font-weight:bold;color:${C.ink};padding-bottom:4px;">Visit the shop</div>
           1741 Centre Street<br>West Roxbury, MA 02132<br>
-          <a href="https://maps.google.com/?q=1741+Centre+St+West+Roxbury+MA+02132" style="color:${C.green};text-decoration:underline;">Get directions</a>
+          <a href="https://maps.google.com/?q=1741+Centre+St+West+Roxbury+MA+02132" style="color:${C.red};text-decoration:underline;">Get directions</a>
         </td>
         <td width="50%" valign="top" style="padding:22px 0 0 12px;font-family:${SANS};font-size:13px;line-height:21px;color:${C.body};">
           <div style="font-family:${SERIF};font-size:15px;font-weight:bold;color:${C.ink};padding-bottom:4px;">Hours</div>
@@ -155,12 +155,12 @@ export function buildHolidayPromoEmail(opts: {
   </td></tr>
 
   <!-- Footer -->
-  <tr><td style="background:${C.green};padding:24px 36px;font-family:${SANS};font-size:11px;line-height:18px;color:#B9C4BE;" align="center">
+  <tr><td style="background:${C.red};padding:24px 36px;font-family:${SANS};font-size:11px;line-height:18px;color:#DCC3C3;" align="center">
     ${esc(p.terms)}<br><br>
     <strong style="color:#FFFFFF;">West Roxbury Framing</strong> &middot; 1741 Centre Street, West Roxbury, MA 02132 &middot; (617) 327-3890<br>
     <a href="${siteUrl}" style="color:${C.gold};text-decoration:none;">westroxburyframing.com</a><br><br>
     You&rsquo;re receiving this because you&rsquo;re a West Roxbury Framing customer who opted in to our emails.<br>
-    <a href="${unsub}" style="color:#B9C4BE;text-decoration:underline;">Unsubscribe</a>
+    <a href="${unsub}" style="color:#DCC3C3;text-decoration:underline;">Unsubscribe</a>
   </td></tr>
 
 </table>
