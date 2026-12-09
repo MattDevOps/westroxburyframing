@@ -97,7 +97,7 @@ export async function sendPickupReminderSMS(params: {
 }): Promise<SendSMSResult> {
   const message = `Hello, this is West Roxbury Framing. Your work is all set and ready for pickup. If you can't make it during business hours, please let us know and we can make you an appointment.
 
-Hours: M-F: 10-6, Sunday: 10:30am-4:30pm
+Hours: M-F: 9:30-6, Sat: 10-4, Sun: 10:30am-4:30pm
 617-327-3890
 
 Love how it came out? We'd be grateful for a review: www.westroxburyframing.com/review

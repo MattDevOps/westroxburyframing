@@ -142,6 +142,12 @@ const localBusinessSchema = {
     },
     {
       "@type": "OpeningHoursSpecification",
+      dayOfWeek: "Saturday",
+      opens: "10:00",
+      closes: "16:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
       dayOfWeek: "Sunday",
       opens: "10:30",
       closes: "16:30",
