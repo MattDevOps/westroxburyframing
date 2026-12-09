@@ -347,6 +347,8 @@ Need to come earlier or stay later? Contact us — we're happy to accommodate by
 
 Free parking is available directly in front of the shop on Centre Street.
 
+Love how it came out? We'd be grateful for a review: ${baseUrl}/review
+
 Thank you for choosing West Roxbury Framing!`;
 
   const html = emailLayout({
@@ -368,6 +370,7 @@ Thank you for choosing West Roxbury Framing!`;
           🅿️ Free parking available in front of the shop
         </td></tr>
       </table>
+      <p style="font-size:14px;color:#404040">Love how it came out? We'd be grateful for a <a href="${baseUrl}/review" style="color:#b8860b">quick Google review</a>.</p>
     `,
     cta: { label: "Track Your Order", url: `${baseUrl}/order-status` },
     footer: "Thank you for choosing West Roxbury Framing!",
@@ -401,6 +404,8 @@ West Roxbury Framing
 1741 Centre Street, West Roxbury, MA 02132
 (617) 327-3890
 
+Love how it came out? We'd be grateful for a review: https://www.westroxburyframing.com/review
+
 Thank you.`;
 
   const html = emailLayout({
@@ -423,6 +428,7 @@ Thank you.`;
         </td></tr>
       </table>
 
+      <p style="font-size:14px;color:#404040">Love how it came out? We'd be grateful for a <a href="https://www.westroxburyframing.com/review" style="color:#b8860b">quick Google review</a>.</p>
       <p style="font-size:14px;color:#737373">Thank you — we look forward to seeing you!</p>
     `,
     footer: "Thank you for choosing West Roxbury Framing.",
