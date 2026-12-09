@@ -20,7 +20,7 @@ const templates: PostTemplate[] = [
 
 📍 1741 Centre St, West Roxbury
 📞 617-327-3890
-🕒 Mon–Fri 9:30–6 | Sat 10–4 | Sun 10:30–4:30
+🕒 Mon–Fri 9:30–6 | Sun 10:30–4:30 | Sat closed
 Walk-ins welcome!
 
 #WestRoxburyFraming #CustomFraming #BeforeAndAfter #PictureFraming #Boston`,

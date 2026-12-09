@@ -176,7 +176,7 @@ export default function HolidayGiftsPage() {
           </div>
           <div className="text-center mt-12 space-y-2">
             <p className="text-foreground font-semibold">1741 Centre Street, West Roxbury, MA 02132</p>
-            <p className="text-muted-foreground text-sm">Mon–Fri 9:30am–6pm · Saturday 10am–4pm · Sunday 10:30am–4:30pm</p>
+            <p className="text-muted-foreground text-sm">Mon–Fri 9:30am–6pm · Sunday 10:30am–4:30pm · Saturday closed</p>
             <a href="tel:16173273890" className="inline-block mt-2 text-gold font-semibold">
               617-327-3890
             </a>

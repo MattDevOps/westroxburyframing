@@ -340,7 +340,7 @@ West Roxbury Framing
 
 Hours:
 Mon–Fri: 9:30am – 6pm
-Saturday: 10am – 4pm
+Saturday: Closed
 Sunday: 10:30am – 4:30pm
 
 Need to come earlier or stay later? Contact us — we're happy to accommodate by an hour.
@@ -362,7 +362,7 @@ Thank you for choosing West Roxbury Framing!`;
           1741 Centre Street, West Roxbury, MA 02132<br><br>
           <strong>Hours:</strong><br>
           Mon–Fri: 9:30am – 6pm<br>
-          Saturday: 10am – 4pm<br>
+          Saturday: Closed<br>
           Sunday: 10:30am – 4:30pm<br>
           <span style="font-size:12px;color:#888">Need to come earlier or stay later? Contact us — we're happy to accommodate by an hour.</span><br><br>
           🅿️ Free parking available in front of the shop
@@ -394,7 +394,7 @@ This is West Roxbury Framing. Your work is all set and ready for pickup. If you 
 
 Hours:
 Mon–Fri: 9:30am – 6pm
-Saturday: 10am – 4pm
+Saturday: Closed
 Sunday: 10:30am – 4:30pm
 
 West Roxbury Framing
@@ -418,7 +418,7 @@ Thank you.`;
           <a href="tel:+16173273890" style="color:#b8860b;text-decoration:none">(617) 327-3890</a><br><br>
           <strong style="color:#1a1a1a">Hours</strong><br>
           Mon–Fri: 9:30am – 6pm<br>
-          Saturday: 10am – 4pm<br>
+          Saturday: Closed<br>
           Sunday: 10:30am – 4:30pm
         </td></tr>
       </table>

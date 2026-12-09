@@ -142,7 +142,7 @@ export function buildHolidayPromoEmail(opts: {
         </td>
         <td width="50%" valign="top" style="padding:22px 0 0 12px;font-family:${SANS};font-size:13px;line-height:21px;color:${C.body};">
           <div style="font-family:${SERIF};font-size:15px;font-weight:bold;color:${C.ink};padding-bottom:4px;">Hours</div>
-          Mon&ndash;Fri &nbsp;9:30am&ndash;6pm<br>Saturday &nbsp;10am&ndash;4pm<br>Sunday &nbsp;10:30am&ndash;4:30pm
+          Mon&ndash;Fri &nbsp;9:30am&ndash;6pm<br>Sunday &nbsp;10:30am&ndash;4:30pm<br>Saturday &nbsp;Closed
         </td>
       </tr>
     </table>
@@ -190,7 +190,7 @@ Planning a gift for the holidays? Come in soon so we can talk through timing wit
 
 VISIT THE SHOP
 1741 Centre Street, West Roxbury, MA 02132
-Mon-Fri 9:30am-6pm | Saturday 10am-4pm | Sunday 10:30am-4:30pm
+Mon-Fri 9:30am-6pm | Sunday 10:30am-4:30pm | Saturday closed
 
 Wishing you and your family a warm and happy holiday season,
 The West Roxbury Framing family
