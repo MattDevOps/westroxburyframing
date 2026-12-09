@@ -1,0 +1,40 @@
+# One-time reminder: review Google Ads results after the Dec 9 2026 changes
+# (new bidding needs ~2 weeks to learn). Emails the same address as the
+# uptime alerts. Safe to delete this file after it has run.
+name: Ads review reminder
+
+on:
+  schedule:
+    - cron: "0 14 23 12 *" # Dec 23, 9:00 AM Boston time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Email reminder
+        # The cron fires every Dec 23; the script only sends in 2026 (or when run by hand).
+        env:
+          POSTMARK_TOKEN: ${{ secrets.POSTMARK_SERVER_API_TOKEN }}
+          ALERT_TO: ${{ secrets.UPTIME_ALERT_TO }}
+        run: |
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ "$(date -u +%Y)" != "2026" ]; then
+            echo "Not 2026, skipping."; exit 0
+          fi
+          body="Time to review Google Ads (changes made Dec 9: new logo, holiday promotion, audience signal, bidding switched to Maximize conversions, website forms now tracked).
+
+          1. Open Claude Code in the westroxburyframing folder and say: \"Let's do the Dec 23 Google Ads review.\"
+          2. Before that, if you can: enter weekly shop sales in Staff > Marketing > Results, and tally how many new customers said they found you on Google.
+
+          Decision to make: keep the budget at \$10/day, or raise it to \$15-20/day if ads are bringing in orders (break-even is about 1 order per 6 ad calls).
+
+          Every change and how to undo it is in Marketing > Results > change log."
+          jq -n --arg to "$ALERT_TO" --arg b "$body" \
+            '{From:"jake@westroxburyframing.com",To:$to,Subject:"Reminder: review Google Ads results today",TextBody:$b,MessageStream:"outbound"}' > msg.json
+          curl -sS --fail -X POST https://api.postmarkapp.com/email \
+            -H "Accept: application/json" -H "Content-Type: application/json" \
+            -H "X-Postmark-Server-Token: ${POSTMARK_TOKEN}" -d @msg.json
