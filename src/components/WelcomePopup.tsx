@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Gift, Copy, Check } from "lucide-react";
 import Link from "next/link";
+import { trackAdsConversion } from "@/lib/adsConversions";
 
 const DISMISSED_KEY = "wrx_popup_dismissed";
 
@@ -63,6 +64,7 @@ export default function WelcomePopup() {
       }
       // Email captured — reveal the personal code and never re-show the popup.
       localStorage.setItem(DISMISSED_KEY, "1");
+      trackAdsConversion("popupSignup");
       setCode(json.code || "");
       setAlreadyUsed(!!json.redeemed);
       setStep("code");

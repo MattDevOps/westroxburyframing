@@ -2,6 +2,7 @@
 
 import { useState, useRef } from "react";
 import Link from "next/link";
+import { trackAdsConversion } from "@/lib/adsConversions";
 import { motion } from "framer-motion";
 import { Frame, Upload, CheckCircle, ArrowRight, X, ImageIcon } from "lucide-react";
 
@@ -94,6 +95,7 @@ export default function CustomFramingContent() {
             }
 
             setSuccess({ orderNumber: data.order_number });
+            trackAdsConversion("contactForm");
         } catch {
             setError("Unable to submit. Please try again or call us at 617-327-3890.");
         } finally {

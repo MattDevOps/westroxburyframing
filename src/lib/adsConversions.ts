@@ -18,10 +18,15 @@ export const ADS_CALLS_FROM_WEBSITE = {
 } as const;
 
 export const ADS_CONVERSION_LABELS = {
+  // Left empty on purpose: real calls are already counted by "Calls from
+  // Website", so a click action would double-count. Clicks are still logged
+  // on the site (SiteEvent phone_click) for the Results dashboard.
   phoneClick: "",
   bookConsultation: "vTwmCJOtrscdEMWJuqID",
-  popupSignup: "",
-  contactForm: "",
+  // Secondary action "Popup email signup" (observation only, not used for bidding).
+  popupSignup: "V7ZCCMmB2MgdEMWJuqID",
+  // Existing primary "Contact" action: contact form + free-quote photo form.
+  contactForm: "KqKHCIyeoo4ZEMWJuqID",
 } as const;
 
 export type AdsConversion = keyof typeof ADS_CONVERSION_LABELS;

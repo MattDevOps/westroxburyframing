@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { trackAdsConversion } from "@/lib/adsConversions";
 
 export function ContactForm({ variant = "light" }: { variant?: "light" | "dark" }) {
   const isDark = variant === "dark";
@@ -49,6 +50,7 @@ export function ContactForm({ variant = "light" }: { variant?: "light" | "dark" 
       }
 
       setStatus("success");
+      trackAdsConversion("contactForm");
       setName("");
       setPhone("");
       setEmail("");
