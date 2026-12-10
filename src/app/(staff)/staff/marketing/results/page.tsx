@@ -473,7 +473,7 @@ function ChangeLog({ changes, onChanged }: { changes: Change[]; onChanged: () =>
               <span className="text-neutral-500 tabular-nums w-24 shrink-0">
                 {new Date(c.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}
               </span>
-              <span className="flex-1">
+              <span className="flex-1 min-w-0 break-words">
                 <span className="text-neutral-900">{c.title}</span>
                 {c.details && <span className="block text-xs text-neutral-500">{c.details}</span>}
               </span>

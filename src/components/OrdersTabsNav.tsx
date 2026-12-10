@@ -22,7 +22,7 @@ export default function OrdersTabsNav({ current, estimateCount = 0, onLocalTabCh
   const inactiveCls = "text-neutral-600 hover:text-neutral-900";
 
   return (
-    <div className="flex gap-2 border-b border-neutral-300">
+    <div className="flex gap-2 border-b border-neutral-300 overflow-x-auto whitespace-nowrap [&>*]:shrink-0">
       {LOCAL_TABS.map((t) => {
         const isActive = current === t.key;
         const classes = `${baseBtn} ${isActive ? activeCls : inactiveCls} ${t.key === "estimates" ? "flex items-center gap-1.5" : ""}`;

@@ -76,7 +76,7 @@ export default function PurchaseOrdersPage() {
       </div>
 
       {/* Status filter */}
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         {["all", "draft", "sent", "partial", "received", "cancelled"].map((status) => (
           <button
             key={status}

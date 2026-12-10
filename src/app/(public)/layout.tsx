@@ -8,7 +8,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
   return (
     <>
       <HeaderPublic showArtists={hasArtists} />
-      <main className="min-h-screen pb-16 lg:pb-0">{children}</main>
+      <main className="min-h-screen pb-16 lg:pb-0 overflow-x-clip">{children}</main>
       <FooterPublic />
       <MobileBottomBar />
       <WelcomePopup />

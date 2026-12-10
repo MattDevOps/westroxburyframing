@@ -456,7 +456,7 @@ export default function ReportsPage() {
       {/* Controls */}
       <div className="rounded-2xl border border-neutral-200 bg-white p-6 space-y-5">
         {/* Report type */}
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-2 sm:gap-3">
           <button
             onClick={() => setReportType("sales")}
             className={`px-4 py-2 text-sm rounded-xl border transition-colors ${

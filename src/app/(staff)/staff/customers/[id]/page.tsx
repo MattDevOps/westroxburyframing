@@ -236,8 +236,8 @@ export default function CustomerDetailPage({
     "Customer";
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex items-start justify-between gap-4">
+    <div className="sm:p-6 space-y-6">
+      <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold">{name}</h1>
           {customer.organization && (
@@ -277,7 +277,7 @@ export default function CustomerDetailPage({
           )}
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <a
             href="/staff/customers"
             className="rounded-xl border border-neutral-300 px-4 py-2 text-sm"

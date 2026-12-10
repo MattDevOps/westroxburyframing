@@ -618,8 +618,8 @@ export default function CustomersPage() {
   }
 
   return (
-    <div className="p-6 space-y-4">
-      <div className="flex items-start justify-between gap-4">
+    <div className="sm:p-6 space-y-4">
+      <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold">Customers</h1>
           <p className="text-neutral-600 text-sm mt-1">
@@ -627,7 +627,7 @@ export default function CustomersPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {/* Export / Backup dropdown */}
           <div className="relative">
             <button
@@ -1049,12 +1049,12 @@ export default function CustomersPage() {
         </div>
       )}
 
-      <div className="flex gap-3 items-center">
+      <div className="flex flex-wrap gap-2 sm:gap-3 items-center">
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search name, email, phone…"
-          className="flex-1 max-w-lg rounded-xl border border-neutral-300 bg-white/5 px-4 py-3 text-sm"
+          className="w-full sm:w-auto sm:flex-1 max-w-lg rounded-xl border border-neutral-300 bg-white/5 px-4 py-3 text-sm"
           onKeyDown={(e) => {
             if (e.key === "Enter") load(q);
           }}
@@ -1118,7 +1118,7 @@ export default function CustomersPage() {
       ) : null}
 
       <div className="rounded-2xl border border-neutral-200 overflow-hidden">
-        <div className="grid grid-cols-12 gap-3 bg-neutral-50 px-4 py-3 text-xs font-medium text-neutral-600">
+        <div className="hidden lg:grid grid-cols-12 gap-3 bg-neutral-50 px-4 py-3 text-xs font-medium text-neutral-600">
           <button
             className={`col-span-2 flex items-center gap-1 text-left cursor-pointer select-none transition-colors ${
               sortBy === "name"
@@ -1194,9 +1194,9 @@ export default function CustomersPage() {
               <Link
                 key={c.id}
                 href={`/staff/customers/${c.id}`}
-                className="grid grid-cols-12 gap-3 px-4 py-3 text-sm border-t border-neutral-200 hover:bg-neutral-50 items-center"
+                className="grid grid-cols-2 lg:grid-cols-12 gap-x-3 gap-y-2 px-4 py-3 text-sm border-t border-neutral-200 hover:bg-neutral-50 items-center"
               >
-                <div className="col-span-2 font-medium">
+                <div className="col-span-2 font-medium text-base lg:text-sm">
                   {name}
                   {c.organization && (
                     <div className="text-xs font-normal text-neutral-500 truncate">
@@ -1240,7 +1240,7 @@ export default function CustomersPage() {
                     )}
                   </div>
                 </div>
-                <div className="col-span-1 text-neutral-600">
+                <div className="hidden lg:block col-span-1 text-neutral-600">
                   {c.createdAt ? new Date(c.createdAt).toLocaleDateString() : "—"}
                 </div>
                 <div className="col-span-1 text-neutral-600 text-xs flex flex-col items-start gap-1">
@@ -1267,13 +1267,14 @@ export default function CustomersPage() {
                       checkIn(c);
                     }}
                     disabled={checkingInId === c.id}
-                    className="rounded border border-emerald-400 bg-emerald-50 text-emerald-700 px-1.5 py-0.5 text-[10px] font-medium hover:bg-emerald-100 disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="rounded border border-emerald-400 bg-emerald-50 text-emerald-700 px-3 py-1.5 text-xs lg:px-1.5 lg:py-0.5 lg:text-[10px] font-medium hover:bg-emerald-100 disabled:opacity-40 disabled:cursor-not-allowed"
                     title="Check in this customer now"
                   >
                     {checkingInId === c.id ? "…" : "Check in"}
                   </button>
                 </div>
-                <div className="col-span-1 text-neutral-600 text-xs">
+                <div className="col-span-2 lg:col-span-1 text-neutral-600 text-xs flex items-baseline gap-1.5 lg:block">
+                  <span className="lg:hidden text-neutral-400">Last notified:</span>
                   {(() => {
                     const notifs = c.notifications ?? (
                       c.lastNotifiedAt && c.lastNotifiedMethod
@@ -1322,7 +1323,7 @@ export default function CustomersPage() {
                     );
                   })()}
                 </div>
-                <div className="col-span-2 text-right flex items-center justify-end gap-1.5">
+                <div className="col-span-2 flex items-center justify-stretch lg:justify-end gap-2 lg:gap-1.5 pt-1 lg:pt-0 [&>button]:flex-1 lg:[&>button]:flex-none [&>button]:min-h-[44px] lg:[&>button]:min-h-0 [&>button]:text-sm lg:[&>button]:text-xs [&>button]:py-2 lg:[&>button]:py-1">
                   <button
                     onClick={(e) => {
                       e.preventDefault();

@@ -245,7 +245,7 @@ export default function LeadsPage() {
               className="w-full pl-9 pr-3 py-2 border border-stone-300 rounded text-sm"
             />
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <select
               value={vertical}
               onChange={(e) => setVertical(e.target.value)}
